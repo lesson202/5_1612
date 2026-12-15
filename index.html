@@ -241,6 +241,18 @@ mark{background:#ffe38a;border-radius:4px;padding:0 2px}
 .mbox p{margin:0 0 8px;font-size:19px;font-weight:700}
 .mbox p.small{font-size:15px;font-weight:400}
 .gtimer{font-weight:800;font-size:18px;color:#2f6fe4;white-space:nowrap}.gtimer.low{color:#e5484d}
+.shot{max-width:760px;margin:0 auto;border:3px solid var(--ink);border-radius:18px;padding:18px 20px;background:#fff}
+.shot .sh1{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+.shot .sg{font-size:64px;font-weight:800;line-height:1;color:#2f6fe4;text-align:center}
+.shot .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.shot .cols{grid-template-columns:1fr}}
+.shot .col{border:2px solid var(--line);border-top:6px solid var(--tc);border-radius:12px;padding:8px 10px;font-size:15px}
+.shot .col div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.shot .tot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:8px;border-top:2px solid var(--line);font-weight:700}
+.howto{max-width:760px;margin:0 auto 16px}
+.howto ol{padding-left:22px}.howto li{margin:6px 0}
+.docname{display:inline-block;background:#fff3c2;border:2px dashed var(--ink);border-radius:10px;padding:2px 10px;font-weight:800}
+kbd{border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;padding:0 8px;background:#fff;font-weight:700;font-size:16px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;font-weight:700;z-index:90;transition:transform .3s;max-width:90vw;text-align:center}
 .toast.on{transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){.tile,.mc,.scard2,.slide,.bar i{transition:none}}
@@ -517,7 +529,7 @@ function overall(){var sc=0,mx=0;STN.forEach(function(D){mx+=MAXF(D);sc+=best(D)
 function mapV(){var tot=[1,2,3].map(topicProg);
  var st=!S.t0?'<button class="btn" data-act="startCtl">▶ Почати контрольну</button><p class="small muted">Після натискання запуститься таймер на '+TOTAL_MIN+' хвилин.</p>':(S.end?'<p class="fb okt">✅ Контрольну завершено.</p><button class="btn" data-goto="res">Переглянути результат</button>':'<p class="fb">⏱ Контрольна триває. Залишок часу — у верхньому рядку.</p><div class="row"><button class="btn" data-goto="t1">До теми 1</button><button class="btn sec" data-goto="final">Підсумковий тест</button><button class="btn sec" data-act="endAsk">Завершити контрольну</button></div>');
  var h='<section class="panel"><div class="hero"><div><h1>Семестрова контрольна робота</h1><p>Інформатика, 5 клас, І семестр. На роботу — <b>'+TOTAL_MIN+' хвилин</b>: три острови-теми по 4 завдання (приблизно 12 хвилин на кожен) і підсумковий тест на '+(FIN_N*3)+' запитань (приблизно 8 хвилин).</p>'+
- '<ol class="steps"><li>Впиши прізвище, ім’я та клас і натисни «Почати контрольну».</li><li>Виконай завдання трьох островів. Кожне завдання перевіряється лише один раз.</li><li>Пройди підсумковий тест.</li><li>Натисни «Завершити контрольну» й покажи результат учителю. Коли час вийде, робота завершиться сама.</li></ol></div><div>'+
+ '<ol class="steps"><li>Впиши прізвище, ім’я та клас і натисни «Почати контрольну».</li><li>Виконай завдання трьох островів. Кожне завдання перевіряється лише один раз.</li><li>Пройди підсумковий тест.</li><li>Натисни «Завершити контрольну». Коли час вийде, робота завершиться сама.</li><li>На вкладці «Результат» зроби знімок екрана картки результатів (<b>Win + Shift + S</b>), встав його в новий Google Документ і назви документ «Прізвище Семестрова КР».</li></ol></div><div>'+
  '<label class="f"><span>Прізвище та ім’я</span><input type="text" data-k="name" value="'+esc(S.name)+'" autocomplete="off"'+(S.t0?' readonly':'')+'></label><label class="f"><span>Клас</span><input type="text" data-k="cls" value="'+esc(S.cls)+'" autocomplete="off"'+(S.t0?' readonly':'')+'></label>'+st+'</div></div></section>';
  h+='<section class="mapwrap" id="mapwrap" aria-label="3D-карта островів"><span class="maphint">Клацни блок на острові, щоб відкрити завдання</span><div class="world" id="world">'+[1,2,3].map(islandHtml).join('')+'</div></section>';
  h+='<div class="legend">'+[1,2,3].map(function(t){var p=tot[t-1];return '<button class="lcard c'+t+'" data-goto="t'+t+'"><h3>'+TOP[t].i+' '+TOP[t].s+'. '+esc(TOP[t].n)+'</h3><span class="small muted">Завдань: '+p.n+', ≈ '+mins(t)+' хв. Бали: '+p.sc+' з '+p.mx+'</span><div class="bar"><i style="width:'+p.pct+'%"></i></div></button>'}).join('')+'</div>';
@@ -723,8 +735,23 @@ function finV(){var F=S.fin;
  '<p class="small muted">'+TOP[x[0]].i+' '+TOP[x[0]].s+'. '+esc(TOP[x[0]].n)+'</p><h3 class="qtext">'+esc(q[0])+'</h3>'+F.ord[key].map(function(o,k){return '<button class="opt'+(F.a[key]===o?' on':'')+'" data-fa="'+o+'" aria-pressed="'+(F.a[key]===o)+'"><span class="l">'+'АБВГ'.charAt(k)+'</span><span>'+esc(q[1][o])+'</span></button>'}).join('')+
  '<div class="row between" style="margin-top:6px"><div><button class="btn sec" data-fq="'+(F.i-1)+'"'+(F.i?'':' disabled')+'>‹ Назад</button><button class="btn sec" data-fq="'+(F.i+1)+'"'+(F.i<F.ids.length-1?'':' disabled')+'>Далі ›</button></div><button class="btn" data-act="finEndAsk">Завершити тест ('+ans+' з '+F.ids.length+')</button></div></section>'}
 /* ===================== РЕЗУЛЬТАТИ ===================== */
+function surname(){var n=(S.name||'').trim().split(/\s+/)[0];return n||'Прізвище'}
+function docName(){return surname()+' Семестрова КР'}
+function shotV(){var o=overall(),F=S.fin,d0=new Date(S.t0),dur=fmt(Math.min(TOTAL_MIN*60,Math.floor(((S.tend||Date.now())-S.t0)/1000))),tl=F&&F.done?F.c:0;
+ var h='<section class="panel"><h2>📸 Результати для звіту</h2>';
+ if(!S.end)return h+'<p>Цей розділ з’явиться після того, як ти натиснеш «Завершити контрольну» (або коли закінчиться час).</p>'+(S.t0?'<button class="btn" data-act="endAsk">Завершити контрольну</button>':'<button class="btn" data-goto="map">До карти</button>')+'</section>';
+ h+='<div class="howto"><p><b>Що потрібно зробити:</b></p><ol>'+
+ '<li>Натисни клавіші <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>, вибери «Прямокутник» і виділи мишею всю картку результатів нижче — від заголовка до рядка «Разом». Знімок екрана скопіюється автоматично.</li>'+
+ '<li>Створи новий Google Документ: відкрий Google Диск → «Створити» → «Google Документи» (або введи в адресному рядку <b>docs.new</b>).</li>'+
+ '<li>Клацни в документі й встав знімок: <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>'+
+ '<li>Назви документ: клацни «Документ без назви» вгорі ліворуч і введи <span class="docname" id="dname">'+esc(docName())+'</span> <button class="btn sec sm" data-act="copyName">Скопіювати назву</button></li>'+
+ '<li>Покажи документ учителю або здай його так, як скаже вчитель.</li></ol></div>';
+ h+='<div class="shot" id="shotcard"><div class="sh1"><div><b style="font-size:20px">Семестрова контрольна робота</b><br>Інформатика, 5 клас, І семестр<br>Учень: <b>'+esc(S.name||'—')+'</b><br>Клас: <b>'+esc(S.cls||'—')+'</b><br><span class="small muted">'+d0.toLocaleDateString('uk-UA')+', '+d0.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})+' – '+new Date(S.tend).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})+' (тривалість '+dur+')</span></div><div><div class="small muted" style="text-align:center">Оцінка</div><div class="sg">'+o.g+'</div><div class="small" style="text-align:center">з 12</div></div></div>'+
+ '<div class="cols">'+[1,2,3].map(function(t){var p=topicProg(t);return '<div class="col c'+t+'"><b>'+TOP[t].i+' '+TOP[t].s+'</b>'+stOf(t).map(function(D){var b=best(D);return '<div><span>'+esc(D.n)+'</span><b>'+(b!=null?b:0)+'/'+MAXF(D)+'</b></div>'}).join('')+'<div style="border-top:1px solid var(--line);margin-top:4px;padding-top:4px"><span>Разом за тему</span><b>'+p.sc+'/'+p.mx+'</b></div></div>'}).join('')+'</div>'+
+ '<div class="tot"><span>📝 Підсумковий тест: '+tl+'/'+(FIN_N*3)+'</span><span>Разом: '+o.sc+' з '+o.mx+' балів</span><span>Оцінка: '+o.g+'</span></div></div></section>';
+ return h}
 function resV(){var o=overall(),F=S.fin,tl=F&&F.done?F.c+' з '+F.ids.length:(F?'не завершено':'не розпочато');
- var h='<section class="panel"><h1>🏆 Результат контрольної</h1><p><b>'+esc(S.name||'—')+'</b>'+(S.cls?', '+esc(S.cls):'')+'</p>';
+ var h=shotV()+'<section class="panel"><h1>🏆 Результат контрольної</h1><p><b>'+esc(S.name||'—')+'</b>'+(S.cls?', '+esc(S.cls):'')+'</p>';
  if(!S.t0)h+='<p>Контрольну ще не розпочато.</p><button class="btn" data-goto="map">До карти</button>';
  else if(!S.end)h+='<p>Контрольна триває. Поточні бали: <b>'+o.sc+' з '+o.mx+'</b>.</p><button class="btn" data-act="endAsk">Завершити контрольну</button>';
  else h+='<div style="text-align:center"><p class="muted">Оцінка</p><div class="grade">'+o.g+'</div><p>Бали: <b>'+o.sc+' з '+o.mx+'</b>. Час роботи: '+fmt(Math.min(TOTAL_MIN*60,Math.floor((S.tend-S.t0)/1000)))+'</p></div>';
@@ -786,6 +813,7 @@ document.addEventListener('click',function(e){var t=e.target,b;
  if(a==='report'){var o=$('#out');o.innerHTML='<textarea readonly style="min-height:260px;font-family:Consolas,monospace;font-size:14px;margin-top:10px"></textarea><button class="btn" data-act="doCopy">Скопіювати</button>';var ta=o.querySelector('textarea');ta.value=report();ta.select();return}
  if(a==='doCopy'){var ta2=$('#out textarea');ta2.select();try{navigator.clipboard.writeText(ta2.value)}catch(x2){try{document.execCommand('copy')}catch(x3){}}b.textContent='Скопійовано ✓';return}
  if(a==='print'){window.print();return}
+ if(a==='copyName'){var nmv=docName();try{navigator.clipboard.writeText(nmv);toast('Назву скопійовано: '+nmv)}catch(x){toast('Назва: '+nmv)}return}
 });
 document.addEventListener('dblclick',function(e){var b=e.target.closest('[data-fsi]');if(b&&curD()&&curD().k==='fs')fsOpen(b.dataset.fsi)});
 document.addEventListener('input',function(e){var el=e.target,d=el.dataset||{};
